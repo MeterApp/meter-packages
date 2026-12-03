@@ -36,7 +36,7 @@ export const insightsSchemas = {
       .min(1)
       .max(200)
       .default(50)
-      .describe("Most drivers returned, highest revenue first (1-200)."),
+      .describe("Most drivers returned, alphabetically by name (1-200)."),
   }),
 } as const;
 
@@ -81,9 +81,9 @@ export const insightsTools = {
   },
   get_driver_performance: {
     name: "get_driver_performance",
-    title: "Get driver performance / productivity",
+    title: "Get driver productivity",
     description:
-      "Driver productivity for a date range (default last 30 days): per driver trips, shifts, revenue, revenue per hour, time online, time on trips, idle time, utilization and empty-mile share, plus fleet totals. Owners and admins of an operational fleet. Drivers are ordered by revenue; filter with driver_id. Revenue is in minor currency units. For trip lists use list_trips; for earnings payouts use get_earnings.",
+      "Driver productivity for a date range (default last 30 days): per driver trips, shifts, revenue, revenue per hour, time online, time on trips, idle time, utilization and empty-mile share, plus fleet totals. Owners and admins of an operational fleet. Drivers are listed alphabetically by name; the figures describe activity and do not score or rank anyone. Filter with driver_id. Revenue is in minor currency units. For trip lists use list_trips; for earnings payouts use get_earnings.",
     domain: "insights",
     kind: "read",
     risk: "none",
