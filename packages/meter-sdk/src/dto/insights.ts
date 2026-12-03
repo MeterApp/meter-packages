@@ -332,7 +332,7 @@ export const driverPerformanceSchema = z
     ),
     drivers: field(
       z.array(driverPerformanceRowSchema),
-      "Drivers with the highest revenue first.",
+      "Drivers in alphabetical order by name; no score or ranking.",
     ),
     drivers_truncated: field(
       z.boolean(),

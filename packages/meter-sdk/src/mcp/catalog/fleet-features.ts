@@ -109,7 +109,7 @@ export const fleetFeatureSchemas = {
       .max(4000)
       .nullable()
       .describe(
-        "Complete extra instructions for the AI phone booking agent (greeting, service details, policies), up to 4000 characters. Null or empty restores the default behavior.",
+        "Complete extra instructions for the AI phone booking agent (service details, policies, greeting wording), up to 4000 characters. The agent always opens by saying it is an AI assistant, whatever these say. Null or empty restores the default behavior.",
       ),
   }),
   list_notification_webhooks: z.strictObject({ fleet_id: fleetIdSchema }),
@@ -168,7 +168,7 @@ export const fleetFeatureTools = {
     name: "get_voice_agent_settings",
     title: "Get AI phone booking agent settings",
     description:
-      "Read the fleet's AI phone booking agent (voice agent) settings: the custom instructions it follows on calls and whether a phone number is attached. Owners and admins of an operational fleet. No call transcripts. Change the instructions with update_voice_agent_settings; phone numbers are bought and released in the web console.",
+      "Read the fleet's AI phone booking agent (voice agent) settings: the custom instructions it follows on calls and whether a phone number is attached. The agent only answers calls to the fleet's own number and places no calls; it opens every call by saying it is an AI assistant, and custom instructions cannot turn that off. Owners and admins of an operational fleet. No call transcripts. Change the instructions with update_voice_agent_settings; phone numbers are bought and released in the web console.",
     domain: "fleet",
     kind: "read",
     risk: "none",
@@ -184,7 +184,7 @@ export const fleetFeatureTools = {
     name: "update_voice_agent_settings",
     title: "Update AI phone booking agent instructions",
     description:
-      "Replace the custom instructions the fleet's AI phone booking agent follows on every call (greeting, services, prices to quote, policies). Callers hear the result, so show the human the complete text before confirming. Owners and admins of an operational fleet. Preview with dry_run: true, then confirm with the saved proposal_id and identical arguments. Null restores the default behavior.",
+      "Replace the custom instructions the fleet's AI phone booking agent follows on every call (services, prices to quote, policies, greeting wording). The agent only answers calls to the fleet's own number and places no calls; it opens every call by saying it is an AI assistant, and custom instructions cannot turn that off. Callers hear the result, so show the human the complete text before confirming. Owners and admins of an operational fleet. Preview with dry_run: true, then confirm with the saved proposal_id and identical arguments. Null restores the default behavior.",
     domain: "fleet",
     kind: "write",
     risk: "sensitive",
