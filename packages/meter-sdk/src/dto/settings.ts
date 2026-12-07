@@ -112,17 +112,48 @@ const writeEnvelopeShape = {
   )
 };
 
-/** Wrap an updated DTO in the standard write-result envelope under `key`. */
+/**
+ * Wrap a DTO in the standard write-result envelope under `key`.
+ *
+ * Before application `key` holds the saved value the change starts from,
+ * which is null when the write creates it. An applied write holds the stored
+ * result, so null is accepted there only when `updated` itself allows it (a
+ * deletion). Requiring a stored value in every preview broke creation one tool
+ * at a time: save_service_zone, create_quote, then save_booking_block.
+ */
 export function writeResultSchema<K extends string, T extends z.ZodType>(
   key: K,
   updated: T,
   description: string
 ) {
+  const storedMayBeNull = updated.safeParse(null).success;
+  const value = storedMayBeNull
+    ? updated
+    : updated.nullable().meta({
+        description: [
+          updated.description,
+          'Null in a preview of a write that creates it.'
+        ]
+          .filter(Boolean)
+          .join(' ')
+      });
   return z
     .strictObject({
       ...writeEnvelopeShape,
-      [key]: updated
-    } as typeof writeEnvelopeShape & { [P in K]: T })
+      [key]: value
+    } as typeof writeEnvelopeShape & { [P in K]: z.ZodNullable<T> })
+    .refine(
+      (result) => {
+        const written = result as Record<string, unknown>;
+        return (
+          storedMayBeNull || written['applied'] !== true || written[key] !== null
+        );
+      },
+      {
+        path: [key],
+        message: `An applied write must include the stored ${key}.`
+      }
+    )
     .meta({ description });
 }
 
