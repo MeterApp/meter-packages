@@ -2,6 +2,7 @@ import * as z from "zod";
 import {
   driverSiteReadSchema,
   driverSiteSettingsWriteSchema,
+  driverTrackRecordSchema,
   notificationChannelSchema,
   notificationPreferencesSchema,
   notificationPreferenceWriteSchema,
@@ -77,6 +78,7 @@ export const personalSettingsSchemas = {
       .describe("Allow displaying your phone number on your public site."),
   }),
   get_my_booking_settings: z.strictObject({}),
+  get_my_track_record: z.strictObject({}),
   update_my_booking_settings: z.strictObject({
     ...writeFields,
     booking_fare_id: z
@@ -227,6 +229,17 @@ export const personalSettingsTools = {
       destructiveHint: true,
       openWorldHint: true,
     },
+  },
+  get_my_track_record: {
+    ...read,
+    name: "get_my_track_record",
+    title: "Get my booking track record",
+    description:
+      "The signed-in solo driver's booking reliability: the share of recent counted bookings completed, what counted against it (your cancels, bookings that expired unanswered), what did not count and why (rider cancels, reported no-shows, test bookings, app problems within the allowance), app-problem cancels left this month, and the home zone. Riders see the rate on the driver's page once enough bookings count.",
+    inputSchema: personalSettingsSchemas.get_my_track_record,
+    outputSchema: driverTrackRecordSchema,
+    returns: "DriverTrackRecord",
+    example: {},
   },
   get_my_booking_settings: {
     ...read,

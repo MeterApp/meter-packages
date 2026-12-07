@@ -171,3 +171,73 @@ export const driverSiteSettingsWriteSchema = writeResultSchema(
   "Result of changing the driver's website settings.",
 );
 export type DriverSiteSettings = z.infer<typeof driverSiteSettingsSchema>;
+
+const countSchema = z.number().int().min(0);
+export const driverTrackRecordSchema = z
+  .strictObject({
+    counting_since: field(
+      z.string(),
+      "ISO time; bookings made before it never count.",
+    ),
+    counted: field(
+      countSchema,
+      "Counted bookings in the window (completed, cancelled by you, or expired unanswered), at most window_bookings.",
+    ),
+    window_bookings: field(countSchema, "How many recent counted bookings the rate covers."),
+    min_counted_bookings: field(countSchema, "Counted bookings needed before a rate is shown."),
+    completed: field(countSchema, "Counted bookings you drove to the end."),
+    driver_cancelled: field(
+      countSchema,
+      "Counted bookings you cancelled (app problems past the allowance included).",
+    ),
+    expired_unanswered: field(
+      countSchema,
+      "Counted bookings that expired before you answered or drove them.",
+    ),
+    completion_rate: field(
+      z.number().min(0).max(1).nullable(),
+      "completed / counted, or null until min_counted_bookings count.",
+    ),
+    status: field(
+      z.string(),
+      "new, good (at or above pool_threshold), warning, or low (below pause_threshold).",
+    ),
+    pool_threshold: field(
+      z.number(),
+      "Completion rate (0-1) at or above which you can be offered overflow bookings.",
+    ),
+    pause_threshold: field(
+      z.number(),
+      "Completion rate (0-1) below which overflow bookings would stop.",
+    ),
+    not_counted: field(
+      z.strictObject({
+        test_booking: field(countSchema, "You were the rider (your account, phone or email)."),
+        rider_cancelled: field(countSchema, "The rider cancelled."),
+        rider_no_show: field(countSchema, "Reported as a rider no-show."),
+        rider_did_not_pay: field(countSchema, "The rider never finished paying."),
+        safety: field(countSchema, "Cancelled for safety."),
+        app_problem: field(countSchema, "Cancelled because the app was not working, within the allowance."),
+        not_driver_decision: field(countSchema, "Cancelled by Meter staff or the system."),
+        unknown: field(countSchema, "No record of who cancelled."),
+      }),
+      "Finished bookings in the same period that did not count, by why.",
+    ),
+    app_problem_excuses_left: field(
+      countSchema,
+      "App-problem cancels that would still not count in the current 30 days.",
+    ),
+    home_zone: field(
+      z
+        .strictObject({
+          city: field(z.string(), "City name."),
+          region_code: field(z.string().nullable(), "Region or state code, when known."),
+          country_code: field(z.string().nullable(), "ISO 3166-1 alpha-2 country, when known."),
+          source: field(z.string(), "auto, driver or staff."),
+        })
+        .nullable(),
+      "Your home city, set from where you use Meter unless you or Meter staff chose it.",
+    ),
+  })
+  .describe("The signed-in solo driver's booking track record and home zone.");
+export type DriverTrackRecord = z.infer<typeof driverTrackRecordSchema>;
