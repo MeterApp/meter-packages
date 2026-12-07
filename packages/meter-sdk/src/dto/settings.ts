@@ -132,7 +132,7 @@ export function writeResultSchema<K extends string, T extends z.ZodType>(
     : updated.nullable().meta({
         description: [
           updated.description,
-          'Null in a preview of a write that creates it.'
+          'Null in a preview when nothing is saved yet.'
         ]
           .filter(Boolean)
           .join(' ')

@@ -27,10 +27,18 @@ const preview = {
   proposal: null
 };
 const applied = { ...preview, status: 'applied', applied: true, dry_run: false };
-// run_write_tool dispatches to a concrete write tool and returns its output.
 const writes = MCP_TOOL_LIST.filter(
   (tool) => tool.kind === 'write' && tool.outputSchema
 );
+
+it('validates the output of every write tool but the dispatcher', () => {
+  // run_write_tool dispatches to a concrete write tool and returns its output.
+  expect(
+    MCP_TOOL_LIST.filter(
+      (tool) => tool.kind === 'write' && !tool.outputSchema
+    ).map((tool) => tool.name)
+  ).toEqual(['run_write_tool']);
+});
 
 function resultKeys(schema: z.ZodType | undefined) {
   const shape = (schema as z.ZodObject | undefined)?.shape ?? {};
@@ -83,8 +91,8 @@ describe('save_booking_block output', () => {
 });
 
 it('keeps a null stored result where the write deletes it', () => {
-  expect(
-    MCP_TOOLS.delete_fare.outputSchema === fareWriteSchema &&
-      fareWriteSchema.safeParse({ ...applied, fare: null }).success
-  ).toBe(true);
+  expect(MCP_TOOLS.delete_fare.outputSchema).toBe(fareWriteSchema);
+  expect(fareWriteSchema.safeParse({ ...applied, fare: null }).success).toBe(
+    true
+  );
 });
