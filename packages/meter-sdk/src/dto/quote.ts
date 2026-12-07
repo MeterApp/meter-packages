@@ -82,16 +82,11 @@ export type QuotePage = z.infer<typeof quotePageSchema>;
 export const quoteWriteSchema = writeResultSchema(
   "quote",
   field(
-    quoteSummarySchema.nullable(),
-    "Stored quote facts, or null in a creation preview before the quote exists. Applied writes always include the stored quote.",
+    quoteSummarySchema,
+    "Stored quote facts. Applied writes always include the stored quote.",
   ),
   "Saved quote creation or pricing preview and immutable committed outcome; does not send or convert the quote.",
-)
-  .refine((result) => !result.applied || result.quote !== null, {
-    path: ["quote"],
-    message: "An applied quote write must include the stored quote.",
-  })
-  .meta({ id: "QuoteWrite" });
+).meta({ id: "QuoteWrite" });
 export type QuoteWrite = z.infer<typeof quoteWriteSchema>;
 
 export const quoteActionResultSchema = z
