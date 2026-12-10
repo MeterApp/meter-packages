@@ -162,8 +162,8 @@ export const rideCancellationPolicySchema = z
 export const rideOptionEstimateSchema = z
   .strictObject({
     ride_option_id: field(
-      opaqueIdSchema,
-      "Send to request_ride as ride_option_id.",
+      opaqueIdSchema.nullable(),
+      "Send to request_ride as ride_option_id; null for a solo driver, who has one fare.",
     ),
     estimate_id: field(
       opaqueIdSchema,
@@ -191,8 +191,19 @@ export const rideOptionEstimateSchema = z
   .meta({ description: "One priced ride option." });
 
 const routeShape = {
-  fleet_id: field(opaqueIdSchema, "Fleet being booked."),
+  fleet_id: field(
+    opaqueIdSchema.nullable(),
+    "Fleet being booked; null for a solo driver.",
+  ),
   fleet_name: field(z.string().nullable(), "Fleet display name."),
+  driver_id: field(
+    opaqueIdSchema.nullable(),
+    "Solo driver being booked; null for a fleet.",
+  ),
+  driver_name: field(
+    z.string().nullable(),
+    "The solo driver's public name; null for a fleet.",
+  ),
   pickup: field(ridePlaceSchema, "Pickup."),
   dropoff: field(
     ridePlaceSchema.nullable(),
@@ -265,7 +276,10 @@ export const rideRequestSchema = z
     passengers: field(z.number().int().positive(), "Passenger count."),
     ride_option: field(
       z.strictObject({
-        ride_option_id: field(opaqueIdSchema, "Ride option id."),
+        ride_option_id: field(
+          opaqueIdSchema.nullable(),
+          "Ride option id; null for a solo driver.",
+        ),
         name: field(z.string(), "Ride option name."),
         capacity: field(
           z.number().int().nullable(),
@@ -321,7 +335,10 @@ export const quoteRequestSchema = z
     passengers: field(z.number().int().positive(), "Passenger count."),
     ride_option: field(
       z.strictObject({
-        ride_option_id: field(opaqueIdSchema, "Ride option id."),
+        ride_option_id: field(
+          opaqueIdSchema.nullable(),
+          "Ride option id; null for a solo driver.",
+        ),
         name: field(z.string(), "Ride option name."),
         capacity: field(
           z.number().int().nullable(),
