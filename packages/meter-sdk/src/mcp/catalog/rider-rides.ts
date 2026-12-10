@@ -79,7 +79,15 @@ export const rideLocationSchema = z.union([
 const rideFleetIdSchema = z
   .string()
   .uuid()
-  .describe("Fleet id from find_fleets.");
+  .optional()
+  .describe("Fleet id from find_fleets. Pass fleet_id or driver_id, not both.");
+const rideDriverIdSchema = z
+  .string()
+  .uuid()
+  .optional()
+  .describe(
+    "A solo driver's id, in place of fleet_id, where Meter offers that driver's own booking page in chat.",
+  );
 const pickupTimeSchema = z.iso
   .datetime({ offset: true })
   .optional()
@@ -100,6 +108,7 @@ const serviceTypeSchema = z
 
 const rideShape = {
   fleet_id: rideFleetIdSchema,
+  driver_id: rideDriverIdSchema,
   pickup: rideLocationSchema.describe("Pickup location."),
   dropoff: rideLocationSchema
     .optional()
