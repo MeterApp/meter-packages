@@ -186,6 +186,39 @@ export const fleetMemberNameWriteSchema = writeResultSchema(
   "Result of update_member_name: what changed and the member after the call.",
 );
 
+export const memberContactSchema = z
+  .strictObject({
+    member_id: field(opaqueIdSchema, "Opaque member id (profile id)."),
+    display_name: field(
+      z.string().nullable(),
+      "Display name, or null if not set.",
+    ),
+    email: field(z.string().nullable(), "Sign-in email, or null if none."),
+    email_verified: field(
+      z.boolean(),
+      "True once the member confirmed the email; it can then only be changed by the member.",
+    ),
+    phone: field(
+      z.string().nullable(),
+      "Sign-in mobile number (E.164), or null if none.",
+    ),
+    phone_verified: field(
+      z.boolean(),
+      "True once the member confirmed the phone with a code; it can then only be changed by the member.",
+    ),
+  })
+  .meta({
+    description:
+      "A driver's sign-in email and phone and whether each is verified. Owners/admins only.",
+  });
+export type MemberContact = z.infer<typeof memberContactSchema>;
+
+export const memberContactWriteSchema = writeResultSchema(
+  "member",
+  memberContactSchema,
+  "Result of update_member_contact: what changed and the driver's contact details after the call.",
+);
+
 export const memberOnlineRequestSchema = z
   .strictObject({
     member_id: field(opaqueIdSchema, "Opaque member id (profile id)."),

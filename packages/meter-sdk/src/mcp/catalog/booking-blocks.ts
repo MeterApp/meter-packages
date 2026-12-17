@@ -125,7 +125,7 @@ export const bookingBlockTools = {
     name: "save_booking_block",
     title: "Save a booking block or pause",
     description:
-      "Add or edit a calendar block for a dated closure or pause new bookings until resumed. Use dry_run: true and confirm the saved proposal before applying. Existing bookings keep their reservations.",
+      "Add or edit a calendar block for a dated closure (a holiday, a day or week off, special closing hours on a date) or pause new bookings until resumed. Use dry_run: true and confirm the saved proposal before applying. Existing bookings keep their reservations.",
     inputSchema: bookingBlockSchemas.save_booking_block,
     annotations: { ...SETTINGS_WRITE, idempotentHint: false },
     example: { scope: "fleet", all_day: false, ends_at: null, dry_run: true },

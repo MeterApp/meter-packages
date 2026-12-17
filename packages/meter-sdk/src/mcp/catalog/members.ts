@@ -6,6 +6,7 @@ import {
   fleetMemberNameWriteSchema,
   fleetMemberRemovalWriteSchema,
   MEMBER_DOCUMENT_TYPES,
+  memberContactWriteSchema,
   memberDocumentsPageSchema,
   memberDocumentsWriteSchema,
   memberOnlineRequestWriteSchema,
@@ -69,6 +70,30 @@ export const membersSchemas = {
     member_id: memberIdSchema,
     first_name: z.string().trim().min(1).max(64),
     last_name: z.string().trim().min(1).max(64),
+  }),
+  update_member_contact: z.strictObject({
+    fleet_id: fleetIdSchema,
+    dry_run: dryRunSchema,
+    proposal_id: proposalIdSchema,
+    member_id: memberIdSchema,
+    email: z
+      .string()
+      .trim()
+      .email()
+      .max(254)
+      .optional()
+      .describe("New sign-in email. Only while the current one is unverified."),
+    phone: z
+      .string()
+      .trim()
+      .regex(
+        /^\+[1-9][0-9]{6,14}$/,
+        "Use international format, e.g. +14155552671.",
+      )
+      .optional()
+      .describe(
+        "New mobile number in international format, e.g. +14155552671. Only while the current one is unverified.",
+      ),
   }),
   get_membership_events: z.strictObject({
     fleet_id: fleetIdSchema,
@@ -201,7 +226,7 @@ export const membersTools = {
     name: "update_member_name",
     title: "Rename a driver or member",
     description:
-      "Change a fleet member's first and last name as shown to the fleet, riders and on receipts, as the console's member editor does. Both names are required. Owners and admins of an operational fleet only; the member must belong to the fleet. Email and phone are changed by the member themselves. Preview with dry_run: true, show the change, then confirm with the saved proposal_id.",
+      "Change a fleet member's first and last name as shown to the fleet, riders and on receipts, as the console's member editor does. Both names are required. Owners and admins of an operational fleet only; the member must belong to the fleet. Unverified email and phone are fixed with update_member_contact; verified ones are changed by the member themselves. Preview with dry_run: true, show the change, then confirm with the saved proposal_id.",
     domain: "members",
     kind: "write",
     risk: "standard",
@@ -217,6 +242,26 @@ export const membersTools = {
       dry_run: true,
     },
     annotations: SETTINGS_WRITE,
+  },
+  update_member_contact: {
+    name: "update_member_contact",
+    title: "Fix a driver's email or phone",
+    description:
+      "Correct a driver's sign-in email or mobile number (wrong address, typo, new phone) while it is still unverified, i.e. the driver never confirmed it with a code or link. A verified email or phone belongs to the driver and is refused: they change it themselves in the Meter app under Profile. Drivers only, never the owner, an admin or yourself. Refused when another Meter account already uses the address or number. The driver is not notified and stays signed in. Owners and admins of an operational fleet only. Preview with dry_run: true, which shows the current contact details and whether each is verified, then confirm with the saved proposal_id.",
+    domain: "members",
+    kind: "write",
+    risk: "sensitive",
+    access: adminAccess,
+    exposure: "on_demand",
+    inputSchema: membersSchemas.update_member_contact,
+    outputSchema: memberContactWriteSchema,
+    returns: "MemberContactWrite",
+    example: {
+      member_id: exampleMember,
+      email: "maria.lopez@example.com",
+      dry_run: true,
+    },
+    annotations: { ...SETTINGS_WRITE, destructiveHint: true },
   },
   get_membership_events: {
     name: "get_membership_events",

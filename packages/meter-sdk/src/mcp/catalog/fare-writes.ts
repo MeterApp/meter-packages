@@ -123,8 +123,8 @@ export const fareWriteTools = {
   update_fare: {
     ...shared,
     name: "update_fare",
-    title: "Update a custom fare",
-    description: `Change only requested headline fields of a mutable scalar fare; existing fees and supported pricing remain intact. Advanced models require the Meter fare editor. Own fares referenced by a fleet cannot be edited here. Fleet edits affect every service using that fare. ${confirmation}`,
+    title: "Change a fare's prices",
+    description: `Change a fare's prices (base, minimum, per distance, per minute, waiting, tax), name or currency. Changes only requested headline fields of a mutable scalar fare; existing fees and supported pricing remain intact. Advanced models require the Meter fare editor. Own fares referenced by a fleet cannot be edited here. Fleet edits affect every service using that fare. To change all prices (e.g. raise every fare 10%), read list_fares and prepare one update_fare per fare. ${confirmation}`,
     inputSchema: fareWriteSchemas.update_fare,
     example: {
       scope: "me",
