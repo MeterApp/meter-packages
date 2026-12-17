@@ -188,9 +188,11 @@ export const rideOptionEstimateSchema = z
       z.boolean(),
       "False when this option can only be booked in the Meter app (it needs pricing features an agent cannot show).",
     ),
+    // Optional so a call without savings returns the option exactly as SDK
+    // 2.0.1 and earlier decode it: their strict schema refuses unknown keys.
     savings: field(
-      rideSavingsSchema.nullable(),
-      "The rider's savings on this option when the call sent savings or promo_code, else null.",
+      rideSavingsSchema.nullable().optional(),
+      "Present only when the call sent savings or promo_code: the rider's savings on this option, or null when it has no total to save on.",
     ),
   })
   .meta({ description: "One priced ride option." });
@@ -295,8 +297,8 @@ export const rideRequestSchema = z
     ),
     price: field(ridePriceSchema, "Quoted price, before savings."),
     savings: field(
-      rideSavingsSchema.nullable(),
-      "Savings applied to this booking when the call sent savings or promo_code, else null.",
+      rideSavingsSchema.nullable().optional(),
+      "Present only when the call sent savings or promo_code: the savings applied to this booking, or null.",
     ),
     payment: field(ridePaymentSchema, "How the rider pays."),
     cancellation_policy: field(
