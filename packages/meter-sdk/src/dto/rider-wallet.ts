@@ -504,7 +504,7 @@ export const rideReferralSettingsSchema = z
   .meta({
     id: "RideReferralSettings",
     description:
-      "A fleet's ride referral program. Off until the fleet turns it on.",
+      "A fleet's ride referral program. On for every fleet unless it opts out.",
   });
 export const rideReferralSettingsWriteSchema = writeResultSchema(
   "referral_settings",
