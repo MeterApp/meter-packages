@@ -81,9 +81,9 @@ export const insightsTools = {
   },
   get_driver_performance: {
     name: "get_driver_performance",
-    title: "Get driver productivity",
+    title: "Get driver productivity (top performing drivers)",
     description:
-      "Driver productivity for a date range (default last 30 days): per driver trips, shifts, revenue, revenue per hour, time online, time on trips, idle time, utilization and empty-mile share, plus fleet totals. Owners and admins of an operational fleet. Drivers are listed alphabetically by name; the figures describe activity and do not score or rank anyone. Filter with driver_id. Revenue is in minor currency units. For trip lists use list_trips; for earnings payouts use get_earnings.",
+      "Driver productivity for a date range (default last 30 days): per driver trips, shifts, revenue, revenue per hour, time online, time on trips, idle time, utilization and empty-mile share, plus fleet totals. Owners and admins of an operational fleet. Drivers are listed alphabetically by name; the figures describe activity and do not score or rank anyone. For top or best drivers, compare one figure (trips, revenue or revenue per hour) and name the figure you used. Filter with driver_id. Revenue is in minor currency units. For trip lists use list_trips; for earnings payouts use get_earnings.",
     domain: "insights",
     kind: "read",
     risk: "none",

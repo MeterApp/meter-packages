@@ -9,6 +9,7 @@ import {
   DTO_DOCS,
   DTO_SCHEMAS,
   explainToolData,
+  findCatalogTools,
   formatApiReference,
   isMcpWriteToolName,
   MCP_INSTRUCTIONS,
@@ -23,6 +24,21 @@ import {
 } from './index.ts';
 
 describe('MCP tool catalog', () => {
+  it('finds the tool for what a fleet owner asks in their own words', () => {
+    const first = (query: string) =>
+      findCatalogTools(MCP_TOOL_LIST, { query, limit: 5 }).map(
+        (tool) => tool.name
+      );
+    // Plurals match: "prices" finds a description that says "price".
+    expect(first('raise all prices 10%')[0]).toBe('update_fare');
+    expect(first('change prices')[0]).toBe('update_fare');
+    expect(first('weekend hours')[0]).toBe('update_booking_settings');
+    expect(first('holiday closure')[0]).toBe('save_booking_block');
+    expect(first('top drivers')[0]).toBe('get_driver_performance');
+    expect(first('driver email')).toContain('update_member_contact');
+    expect(first('driver phone')).toContain('update_member_contact');
+  });
+
   it('keeps empty read inputs outside the static proposal write union', () => {
     const readExcluded: 'whoami' extends McpWriteToolName ? never : true = true;
     const profileIncluded: 'update_my_profile' extends McpWriteToolName
@@ -436,6 +452,10 @@ describe('MCP tool catalog', () => {
         "update_known_location": {
           "escalate": [],
           "risk": "standard",
+        },
+        "update_member_contact": {
+          "escalate": [],
+          "risk": "sensitive",
         },
         "update_member_name": {
           "escalate": [],

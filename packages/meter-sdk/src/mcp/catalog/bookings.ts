@@ -138,7 +138,7 @@ export const bookingsSchemas = {
     availability: bookingHoursSchema
       .optional()
       .describe(
-        "Weekly booking hours in fleet timezone. Omitted days become open all day; the last duplicate day wins. Preview shows the normalized full week.",
+        "Weekly booking hours in fleet timezone. Omitted days become open all day; the last duplicate day wins, so send all seven days when changing only some. Preview shows the normalized full week.",
       ),
     fleet_id: fleetIdSchema,
     dry_run: dryRunSchema,
@@ -368,7 +368,7 @@ export const bookingsTools = {
     name: "update_booking_settings",
     title: "Update booking settings",
     description:
-      "Change a fleet's booking policy: dispatch mode (manual, all online drivers, auto-dispatch), payment mode (card when booking, or pay the driver after the trip), minimum lead time, hourly-booking slot size and minimum duration, rider cancellation fee fraction/minimum and free-cancellation grace period, driver cancellation reasons/fee mode/no-show wait/post-pickup rule, and owner booking emails. Owners and admins only, also while the fleet is still completing setup (a fleet whose billing has lapsed returns fleet_not_operational). Send only the fields to change; values outside the allowed sets are rejected. Call with dry_run: true first to preview. Creates the booking settings record when the fleet has none yet. Not for fares or ride options (use update_ride_option).",
+      "Change a fleet's booking policy: weekly booking hours (opening hours, weekend hours, a different day's schedule), dispatch mode (manual, all online drivers, auto-dispatch), payment mode (card when booking, or pay the driver after the trip), minimum lead time, hourly-booking slot size and minimum duration, rider cancellation fee fraction/minimum and free-cancellation grace period, driver cancellation reasons/fee mode/no-show wait/post-pickup rule, and owner booking emails. Owners and admins only, also while the fleet is still completing setup (a fleet whose billing has lapsed returns fleet_not_operational). Send only the fields to change; values outside the allowed sets are rejected. Call with dry_run: true first to preview. Creates the booking settings record when the fleet has none yet. Not for fares or ride options (use update_ride_option). Hours: availability replaces the whole week and omitted days become open all day, so to change some days (e.g. weekend hours) read the current hours with get_booking_calendar and send all seven days. Closures on dates (holidays, a day off) are save_booking_block, not hours.",
     domain: "bookings",
     kind: "write",
     risk: "standard",
