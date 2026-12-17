@@ -265,6 +265,10 @@ describe('MCP tool catalog', () => {
           "escalate": [],
           "risk": "standard",
         },
+        "grant_rider_credit": {
+          "escalate": [],
+          "risk": "sensitive",
+        },
         "import_customers": {
           "escalate": [],
           "risk": "standard",
@@ -300,6 +304,14 @@ describe('MCP tool catalog', () => {
         "record_booking_progress": {
           "escalate": [],
           "risk": "standard",
+        },
+        "redeem_code": {
+          "escalate": [],
+          "risk": "low",
+        },
+        "refund_ride_as_credit": {
+          "escalate": [],
+          "risk": "sensitive",
         },
         "remove_booking_block": {
           "escalate": [],
@@ -373,6 +385,14 @@ describe('MCP tool catalog', () => {
           "escalate": [],
           "risk": "standard",
         },
+        "save_voucher_code": {
+          "escalate": [],
+          "risk": "sensitive",
+        },
+        "save_voucher_organization": {
+          "escalate": [],
+          "risk": "standard",
+        },
         "send_payment_reminder": {
           "escalate": [],
           "risk": "standard",
@@ -384,6 +404,10 @@ describe('MCP tool catalog', () => {
         "set_member_online_state": {
           "escalate": [],
           "risk": "standard",
+        },
+        "set_wallet_preferences": {
+          "escalate": [],
+          "risk": "low",
         },
         "set_zone_fare": {
           "escalate": [],

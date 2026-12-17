@@ -126,7 +126,27 @@ const rideShape = {
     .optional()
     .describe("Ride option from estimate_ride; omit for the recommended one."),
   service_type: serviceTypeSchema,
+  savings: z
+    .strictObject({
+      offer_id: z.string().uuid().nullable().optional(),
+      voucher_id: z.string().uuid().nullable().optional(),
+      use_credit: z.boolean().optional(),
+    })
+    .optional()
+    .describe(
+      "Apply the wallet: voucher, then one offer, then credit. offer_id/voucher_id from get_wallet (null: none; omit: best); use_credit omitted follows the preference.",
+    ),
 };
+
+const { savings: _savings, ...rideShapeWithoutSavings } = rideShape;
+
+const promoCodeSchema = z
+  .string()
+  .trim()
+  .min(1)
+  .max(64)
+  .optional()
+  .describe("Fleet promo code; the ride's one offer.");
 
 export const riderRideSchemas = {
   find_fleets: z.strictObject({
@@ -174,7 +194,7 @@ export const riderRideSchemas = {
       .default(5)
       .describe("Maximum candidates, 1-5 (default 5)."),
   }),
-  estimate_ride: z.strictObject(rideShape),
+  estimate_ride: z.strictObject({ ...rideShape, promo_code: promoCodeSchema }),
   request_ride: z.strictObject({
     ...rideShape,
     preferred_driver_id: z
@@ -195,18 +215,12 @@ export const riderRideSchemas = {
       .max(20)
       .optional()
       .describe("Flight number for an airport pickup."),
-    promo_code: z
-      .string()
-      .trim()
-      .min(1)
-      .max(64)
-      .optional()
-      .describe("Fleet promo code."),
+    promo_code: promoCodeSchema,
     dry_run: dryRunSchema,
     proposal_id: proposalIdSchema,
   }),
   request_quote: z.strictObject({
-    ...rideShape,
+    ...rideShapeWithoutSavings,
     follow_up: z
       .boolean()
       .default(false)
@@ -275,7 +289,7 @@ export const riderRideTools = {
     name: "estimate_ride",
     title: "Price a ride",
     description:
-      "Price a ride with one fleet: each ride option's price (minor units, currency, formatted, fixed/estimate/metered), capacity and cancellation policy, plus route distance and duration. Locations may be text (resolved server-side; ambiguous text is refused, use search_places) or places from search_places. Omit pickup_time for as soon as possible. Books nothing and holds no money. Rate limited per caller.",
+      "Price a ride with one fleet: each ride option's price (minor units, currency, formatted, fixed/estimate/metered), capacity and cancellation policy, plus route distance and duration. Locations may be text (resolved server-side; ambiguous text is refused, use search_places) or places from search_places. Omit pickup_time for as soon as possible. Pass savings (or promo_code) to see each option's savings in order voucher, offer, credit, and the amount charged. Books nothing and holds no money. Rate limited per caller.",
     domain: "bookings",
     kind: "read",
     risk: "none",
@@ -295,7 +309,7 @@ export const riderRideTools = {
     name: "request_ride",
     title: "Request a ride",
     description:
-      "Book a ride for yourself with a fleet. Call with dry_run: true first and show the human the route, pickup time, ride option, price, how they pay and the cancellation policy; then repeat the same arguments with proposal_id after they confirm. When the fleet takes no payment at booking the ride is booked at once. When it does, most assistants get next_step send_checkout_link: nothing is booked yet; send the human the Meter link (valid 30 minutes) to confirm and pay there, then check list_bookings or get_ride_status. Meter's own apps hold the card already saved in the rider's account instead. Cards are never entered here. A changed price refuses the booking with a fresh preview. At most a few bookings per hour.",
+      "Book a ride for yourself with a fleet. Call with dry_run: true first and show the human the route, pickup time, ride option, price, how they pay and the cancellation policy; then repeat the same arguments with proposal_id after they confirm. When the fleet takes no payment at booking the ride is booked at once. When it does, most assistants get next_step send_checkout_link: nothing is booked yet; send the human the Meter link (valid 30 minutes) to confirm and pay there, then check list_bookings or get_ride_status. Meter's own apps hold the card already saved in the rider's account instead. Cards are never entered here. A changed price refuses the booking with a fresh preview. Pass the same savings as estimate_ride to book with the rider's voucher, offer and credit (spent at booking, given back on a free cancellation); a balance or offer that changed refuses the booking. At most a few bookings per hour.",
     domain: "bookings",
     kind: "write",
     risk: "sensitive",
