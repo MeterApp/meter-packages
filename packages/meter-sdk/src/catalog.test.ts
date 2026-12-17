@@ -381,6 +381,16 @@ describe('MCP tool catalog', () => {
           "escalate": [],
           "risk": "standard",
         },
+        "save_ride_referral_settings": {
+          "escalate": [
+            "enabled",
+            "currency",
+            "reward_discount_percentage",
+            "reward_max_discount_minor",
+            "reward_rides",
+          ],
+          "risk": "standard",
+        },
         "save_service_zone": {
           "escalate": [],
           "risk": "standard",

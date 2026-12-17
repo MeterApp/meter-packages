@@ -9,6 +9,9 @@ import {
   riderCreditGrantWriteSchema,
   riderWalletPreferencesWriteSchema,
   riderWalletSchema,
+  rideReferralSchema,
+  rideReferralSettingsSchema,
+  rideReferralSettingsWriteSchema,
   voucherCodeWriteSchema,
   voucherOrganizationListSchema,
   voucherOrganizationWriteSchema,
@@ -77,13 +80,40 @@ export const riderWalletSchemas = {
   get_wallet: z.strictObject({ fleet_id: riderFleetId }),
   redeem_code: z.strictObject({
     fleet_id: riderFleetId,
-    code: z.string().trim().min(2).max(64).describe("Offer or voucher code."),
+    code: z
+      .string()
+      .trim()
+      .min(2)
+      .max(64)
+      .describe("Offer, voucher or a friend's referral code."),
     dry_run: dryRunSchema,
     proposal_id: proposalIdSchema,
   }),
   set_wallet_preferences: z.strictObject({
     fleet_id: riderFleetId,
     use_credit_on_rides: z.boolean().describe("Credit pays for rides."),
+    dry_run: dryRunSchema,
+    proposal_id: proposalIdSchema,
+  }),
+  get_referral: z.strictObject({ fleet_id: riderFleetId }),
+  get_ride_referral_settings: z.strictObject({ fleet_id: fleetIdSchema }),
+  save_ride_referral_settings: z.strictObject({
+    fleet_id: fleetIdSchema,
+    enabled: z.boolean().optional(),
+    currency: currencyCode.optional().describe("Defaults to the fleet's."),
+    reward_discount_percentage: z.number().positive().max(100).optional(),
+    reward_max_discount_minor: minorAmount
+      .optional()
+      .describe("Most taken off one reward ride."),
+    reward_rides: z.number().int().min(1).max(20).optional(),
+    reward_expiry_days: z.number().int().min(1).max(365).optional(),
+    yearly_reward_limit: z
+      .number()
+      .int()
+      .min(1)
+      .max(100)
+      .optional()
+      .describe("Most rewards one referrer earns in 365 days."),
     dry_run: dryRunSchema,
     proposal_id: proposalIdSchema,
   }),
@@ -189,7 +219,7 @@ export const riderWalletTools = {
   redeem_code: {
     name: "redeem_code",
     title: "Redeem a code",
-    description: `Add an offer (promo) code or an organization voucher code to your wallet with one fleet. Refusals say why (not found, expired, used, full). ${confirm}`,
+    description: `Add an offer (promo) code, an organization voucher code or a friend's referral code (new riders only) to your wallet with one fleet. Refusals say why (not found, expired, used, full). ${confirm}`,
     domain: "bookings",
     kind: "write",
     risk: "low",
@@ -222,6 +252,62 @@ export const riderWalletTools = {
       use_credit_on_rides: false,
       dry_run: true,
     },
+    annotations: { ...SETTINGS_WRITE, idempotentHint: true },
+  },
+  get_referral: {
+    name: "get_referral",
+    title: "Refer a friend",
+    description:
+      "Your referral code and link with one fleet, the reward terms, your friends' progress and rewards this year. A friend new to the fleet enters the code with redeem_code; after their first completed ride both get an offer.",
+    domain: "bookings",
+    kind: "read",
+    risk: "none",
+    access: RIDER,
+    exposure: "listed",
+    inputSchema: riderWalletSchemas.get_referral,
+    outputSchema: rideReferralSchema,
+    returns: "RideReferral",
+    example: { fleet_id: "11111111-1111-4111-8111-111111111111" },
+    annotations: READ_ONLY,
+  },
+  get_ride_referral_settings: {
+    name: "get_ride_referral_settings",
+    title: "Ride referral program",
+    description:
+      "The fleet's rider referral program: on or off, the offer both sides get (percent off, cap per ride, rides, days it lasts) and the yearly limit per referrer. Owners/admins only.",
+    domain: "customers",
+    kind: "read",
+    risk: "none",
+    access: FLEET_ADMIN,
+    exposure: "on_demand",
+    inputSchema: riderWalletSchemas.get_ride_referral_settings,
+    outputSchema: rideReferralSettingsSchema,
+    returns: "RideReferralSettings",
+    example: {},
+    annotations: READ_ONLY,
+  },
+  save_ride_referral_settings: {
+    name: "save_ride_referral_settings",
+    title: "Change the ride referral program",
+    description: `Turn the fleet's rider referral program on or off and set its reward: percent off, cap per ride, rides and days it lasts, and the yearly limit per referrer. New rewards use the new terms; given ones keep theirs. Owners/admins only. ${confirm}`,
+    domain: "customers",
+    kind: "write",
+    risk: "standard",
+    access: FLEET_ADMIN,
+    exposure: "on_demand",
+    inputSchema: riderWalletSchemas.save_ride_referral_settings,
+    outputSchema: rideReferralSettingsWriteSchema,
+    returns: "RideReferralSettingsWrite",
+    escalate: {
+      sensitive: [
+        "enabled",
+        "currency",
+        "reward_discount_percentage",
+        "reward_max_discount_minor",
+        "reward_rides",
+      ],
+    },
+    example: { enabled: true, dry_run: true },
     annotations: { ...SETTINGS_WRITE, idempotentHint: true },
   },
   grant_rider_credit: {

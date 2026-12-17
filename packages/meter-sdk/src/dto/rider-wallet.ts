@@ -286,15 +286,104 @@ export const riderWalletPreferencesWriteSchema = writeResultSchema(
   "Preview or applied wallet preferences.",
 ).meta({ id: "RiderWalletPreferencesWrite" });
 
+// ---------------------------------------------------------------------------
+// Ride referrals
+
+export const rideReferralTermsSchema = z
+  .strictObject({
+    discount_percentage: field(
+      z.number().positive().max(100),
+      "Percent off each reward ride's fare.",
+    ),
+    max_discount_minor: minor("Most taken off one ride."),
+    currency,
+    rides: field(z.number().int().positive(), "Rides each reward covers."),
+    expiry_days: field(
+      z.number().int().positive(),
+      "Days a reward lasts once given.",
+    ),
+  })
+  .meta({
+    id: "RideReferralTerms",
+    description:
+      "The reward both sides get after the friend's first completed ride.",
+  });
+
+const referralStatus = field(
+  z.enum(["signed_up", "first_ride_completed", "rewarded", "blocked"]),
+  "signed_up: code entered; first_ride_completed: reward being issued; rewarded: both got the offer; blocked: no reward.",
+);
+const referralBlockedReason = field(
+  z
+    .enum([
+      "shared_phone",
+      "shared_card",
+      "yearly_limit",
+      "program_off",
+      "not_new_rider",
+    ])
+    .nullable(),
+  "Why a blocked referral earned nothing, or null.",
+);
+
+export const rideReferralInviteSchema = z.strictObject({
+  status: referralStatus,
+  blocked_reason: referralBlockedReason,
+  signed_up_at: field(z.string(), "When the friend entered the code."),
+  first_ride_at: timestamp("The friend's first completed ride, or null."),
+  rewarded_at: timestamp("When both got the reward, or null."),
+  reward_offer_id: field(
+    opaqueIdSchema.nullable(),
+    "Your reward offer (in get_wallet offers), or null.",
+  ),
+});
+
+export const rideReferralSchema = z
+  .strictObject({
+    fleet_id: field(opaqueIdSchema, "The fleet."),
+    program_on: field(
+      z.boolean(),
+      "False: the fleet runs no referral program; codes earn nothing.",
+    ),
+    code: field(z.string(), "Your code; friends enter it with redeem_code."),
+    link: field(z.string(), "Link to share; it carries ?referral=<code>."),
+    terms: field(rideReferralTermsSchema, "What each side gets."),
+    rewards_this_year: field(
+      z.number().int().nonnegative(),
+      "Rewards you earned in the last 365 days.",
+    ),
+    yearly_reward_limit: field(
+      z.number().int().positive(),
+      "Most rewards you can earn in 365 days.",
+    ),
+    invites: field(
+      z.array(rideReferralInviteSchema),
+      "Friends who entered your code, newest first (up to 50).",
+    ),
+    referred_by: field(
+      rideReferralInviteSchema.nullable(),
+      "Your own referral to this fleet, or null.",
+    ),
+  })
+  .meta({
+    id: "RideReferral",
+    description:
+      "Your referral code with one fleet: share it; after a friend new to the fleet finishes a first ride, you both get an offer.",
+  });
+
 export const codeRedemptionSchema = z
   .strictObject({
     kind: field(
-      z.enum(["offer", "voucher"]),
-      "offer: saved to the wallet and applied when it is the best saving; voucher: pays first on matching rides.",
+      z.enum(["offer", "voucher", "referral"]),
+      "offer: saved to the wallet and applied when it is the best saving; voucher: pays first on matching rides; referral: a friend's code, both get an offer after your first ride.",
     ),
     code: field(z.string(), "The code as entered, normalized."),
     offer: field(riderOfferSchema.nullable(), "The saved offer, or null."),
     voucher: field(riderVoucherSchema.nullable(), "The voucher, or null."),
+    referral: field(
+      rideReferralTermsSchema.nullable(),
+      "For a referral code: the reward after your first completed ride, or null.",
+    ),
   })
   .meta({ description: "What a redeemed code added to the wallet." });
 export const codeRedemptionWriteSchema = writeResultSchema(
@@ -395,3 +484,30 @@ export const voucherOrganizationWriteSchema = writeResultSchema(
   voucherOrganizationSchema,
   "Preview or applied organization.",
 ).meta({ id: "VoucherOrganizationWrite" });
+
+export const rideReferralSettingsSchema = z
+  .strictObject({
+    enabled: field(z.boolean(), "Whether riders earn referral rewards."),
+    currency,
+    reward_discount_percentage: field(
+      z.number().positive().max(100),
+      "Percent off each reward ride.",
+    ),
+    reward_max_discount_minor: minor("Most taken off one reward ride."),
+    reward_rides: field(z.number().int().positive(), "Rides each reward covers."),
+    reward_expiry_days: field(z.number().int().positive(), "Days a reward lasts."),
+    yearly_reward_limit: field(
+      z.number().int().positive(),
+      "Most rewards one referrer earns in 365 days.",
+    ),
+  })
+  .meta({
+    id: "RideReferralSettings",
+    description:
+      "A fleet's ride referral program. Off until the fleet turns it on.",
+  });
+export const rideReferralSettingsWriteSchema = writeResultSchema(
+  "referral_settings",
+  rideReferralSettingsSchema,
+  "Preview or applied referral settings.",
+).meta({ id: "RideReferralSettingsWrite" });
