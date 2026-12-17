@@ -77,6 +77,10 @@ import { accountingSchemas, accountingTools } from "./catalog/accounting.ts";
 import { handoffSchemas, handoffTools } from "./catalog/handoff.ts";
 import { riderRideSchemas, riderRideTools } from "./catalog/rider-rides.ts";
 import {
+  riderWalletSchemas,
+  riderWalletTools,
+} from "./catalog/rider-wallet.ts";
+import {
   riderBookingSchemas,
   riderBookingTools,
 } from "./catalog/rider-bookings.ts";
@@ -118,6 +122,7 @@ export const MCP_TOOL_SCHEMAS = {
   ...tripReviewSchemas,
   ...riderRideSchemas,
   ...riderBookingSchemas,
+  ...riderWalletSchemas,
   ...quoteSchemas,
   ...tripsSchemas,
   ...accountingSchemas,
@@ -204,6 +209,7 @@ export const MCP_TOOLS: { [N in McpToolName]: McpToolDefinition<N> } = {
   ...tripReviewTools,
   ...riderRideTools,
   ...riderBookingTools,
+  ...riderWalletTools,
   ...quoteTools,
   ...tripsTools,
   ...accountingTools,

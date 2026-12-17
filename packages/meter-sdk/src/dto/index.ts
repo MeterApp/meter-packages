@@ -38,6 +38,19 @@ import {
   rideRatingWriteSchema,
 } from "./rider-booking.ts";
 export * from "./rider-booking.ts";
+import {
+  codeRedemptionWriteSchema,
+  riderCreditGrantWriteSchema,
+  riderWalletPreferencesWriteSchema,
+  riderWalletSchema,
+  rideReferralSchema,
+  rideReferralSettingsSchema,
+  rideReferralSettingsWriteSchema,
+  voucherCodeWriteSchema,
+  voucherOrganizationListSchema,
+  voucherOrganizationWriteSchema,
+} from "./rider-wallet.ts";
+export * from "./rider-wallet.ts";
 import { bookingQuoteEstimateSchema } from "./booking-estimate.ts";
 import { bookingCalendarSchema } from "./booking-calendar.ts";
 import {
@@ -445,6 +458,16 @@ export const DTO_SCHEMAS = {
   RideStatus: rideStatusSchema,
   RideChangeWrite: rideChangeWriteSchema,
   RideDetailsWrite: rideDetailsWriteSchema,
+  RiderWallet: riderWalletSchema,
+  RiderWalletPreferencesWrite: riderWalletPreferencesWriteSchema,
+  CodeRedemptionWrite: codeRedemptionWriteSchema,
+  RiderCreditGrantWrite: riderCreditGrantWriteSchema,
+  VoucherOrganizationList: voucherOrganizationListSchema,
+  VoucherOrganizationWrite: voucherOrganizationWriteSchema,
+  VoucherCodeWrite: voucherCodeWriteSchema,
+  RideReferral: rideReferralSchema,
+  RideReferralSettings: rideReferralSettingsSchema,
+  RideReferralSettingsWrite: rideReferralSettingsWriteSchema,
   QuoteResponseWrite: quoteResponseWriteSchema,
   RideRatingWrite: rideRatingWriteSchema,
   RideIssueReportWrite: rideIssueReportWriteSchema,

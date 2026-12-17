@@ -2,6 +2,7 @@ import * as z from "zod";
 import { field, opaqueIdSchema } from "./common.ts";
 import { actionLinkSchema } from "./handoff.ts";
 import { writeResultSchema } from "./settings.ts";
+import { rideSavingsSchema } from "./rider-wallet.ts";
 
 const currency = field(
   z.string().regex(/^[A-Z]{3}$/),
@@ -187,6 +188,10 @@ export const rideOptionEstimateSchema = z
       z.boolean(),
       "False when this option can only be booked in the Meter app (it needs pricing features an agent cannot show).",
     ),
+    savings: field(
+      rideSavingsSchema.nullable(),
+      "The rider's savings on this option when the call sent savings or promo_code, else null.",
+    ),
   })
   .meta({ description: "One priced ride option." });
 
@@ -288,7 +293,11 @@ export const rideRequestSchema = z
       }),
       "Selected ride option.",
     ),
-    price: field(ridePriceSchema, "Quoted price."),
+    price: field(ridePriceSchema, "Quoted price, before savings."),
+    savings: field(
+      rideSavingsSchema.nullable(),
+      "Savings applied to this booking when the call sent savings or promo_code, else null.",
+    ),
     payment: field(ridePaymentSchema, "How the rider pays."),
     cancellation_policy: field(
       rideCancellationPolicySchema,
