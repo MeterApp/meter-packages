@@ -274,7 +274,7 @@ export const riderWalletTools = {
     name: "get_ride_referral_settings",
     title: "Ride referral program",
     description:
-      "The fleet's rider referral program: on or off, the offer both sides get (percent off, cap per ride, rides, days it lasts) and the yearly limit per referrer. Owners/admins only.",
+      "The fleet's rider referral program (on by default): on or off, the offer both sides get (percent off, cap per ride, rides, days it lasts) and the yearly limit per referrer. Owners/admins only.",
     domain: "customers",
     kind: "read",
     risk: "none",
@@ -289,7 +289,7 @@ export const riderWalletTools = {
   save_ride_referral_settings: {
     name: "save_ride_referral_settings",
     title: "Change the ride referral program",
-    description: `Turn the fleet's rider referral program on or off and set its reward: percent off, cap per ride, rides and days it lasts, and the yearly limit per referrer. New rewards use the new terms; given ones keep theirs. Owners/admins only. ${confirm}`,
+    description: `Turn the fleet's rider referral program off (it is on by default) or back on, and set its reward: percent off, cap per ride, rides and days it lasts, and the yearly limit per referrer. New rewards use the new terms; given ones keep theirs. Owners/admins only. ${confirm}`,
     domain: "customers",
     kind: "write",
     risk: "standard",
@@ -307,7 +307,7 @@ export const riderWalletTools = {
         "reward_rides",
       ],
     },
-    example: { enabled: true, dry_run: true },
+    example: { enabled: false, dry_run: true },
     annotations: { ...SETTINGS_WRITE, idempotentHint: true },
   },
   grant_rider_credit: {
