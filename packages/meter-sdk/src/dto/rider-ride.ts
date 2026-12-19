@@ -113,6 +113,24 @@ export const placeSearchSchema = z
       z.array(placeCandidateSchema),
       "Best matches first. Confirm the right one with the human when more than one is plausible.",
     ),
+    // Optional so a call without area returns exactly what SDK 2.0.1 and
+    // earlier decode: their strict schema refuses unknown keys.
+    area: field(
+      z
+        .strictObject({
+          label: field(
+            z.string(),
+            'Where the search centred, such as "Brooklyn, NY".',
+          ),
+          approximate: field(
+            z.boolean(),
+            "True when guessed from the caller's network rather than from near.",
+          ),
+        })
+        .nullable()
+        .optional(),
+      "Present only when the call sent area: true: where the search centred, or null when unknown.",
+    ),
   })
   .meta({ id: "PlaceSearch", description: "Places matching a text search." });
 export type PlaceSearch = z.infer<typeof placeSearchSchema>;

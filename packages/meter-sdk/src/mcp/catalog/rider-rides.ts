@@ -193,6 +193,12 @@ export const riderRideSchemas = {
       .max(5)
       .default(5)
       .describe("Maximum candidates, 1-5 (default 5)."),
+    area: z
+      .boolean()
+      .optional()
+      .describe(
+        "Also return area: where the search centred. Without near, an app on the rider's own device is centred on its network's approximate location.",
+      ),
   }),
   estimate_ride: z.strictObject({ ...rideShape, promo_code: promoCodeSchema }),
   request_ride: z.strictObject({
@@ -273,7 +279,7 @@ export const riderRideTools = {
     name: "search_places",
     title: "Look up a place",
     description:
-      "Turn text such as an address, airport or business into up to five candidate places with coordinates. Confirm the right candidate with the human when several are plausible, then use it as pickup, dropoff or a stop. Rate limited per caller.",
+      'Turn text such as an address, airport or business, finished or still being typed ("1250 Bro"), into up to five candidate places with coordinates. Confirm the right candidate with the human when several are plausible, then use it as pickup, dropoff or a stop. Rate limited per caller.',
     domain: "bookings",
     kind: "read",
     risk: "none",
