@@ -1,6 +1,6 @@
 {
   "name": "@meterapp/meter-sdk",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "Shared contracts for Meter's public AI surface: the MCP tool catalog, public DTO schemas, machine-readable field docs and a tiny MCP JSON-RPC client. Zero runtime dependencies beyond zod.",
   "license": "MIT",
   "author": "Meter <hello@meterapp.co> (https://www.meterapp.co)",
