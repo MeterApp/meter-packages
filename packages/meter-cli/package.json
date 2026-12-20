@@ -1,6 +1,6 @@
 {
   "name": "@meterapp/meter",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "Command-line client and MCP bridge for Meter, the taxi meter and fleet platform. Sign in with OAuth, query fleets, members, vehicles, trips, bookings, earnings and accounting from a terminal or a CI job, run a stdio MCP server, and generate agent configuration for Claude Code, Claude Desktop, Codex and ChatGPT.",
   "license": "MIT",
   "author": "Meter <hello@meterapp.co> (https://www.meterapp.co)",
