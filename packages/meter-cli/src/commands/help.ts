@@ -41,7 +41,7 @@ export function helpText(
     .map((entry) => `  ${entry.name.padEnd(width)}  ${entry.summary}`)
     .join('\n');
   return `${BIN_NAME} ${CLI_VERSION} — Meter CLI (${PACKAGE_NAME})
-Run your fleet from a terminal or an agent: members, vehicles, fares, zones, promos, bookings, quotes, customers, accounting, exports, booking site, SEO and billing. Preview changes before confirming.
+Run your fleet from a terminal or an agent: members, vehicles, fares, zones, promos, campaigns, bookings, quotes, customers, accounting, exports, booking site, SEO and billing. Preview changes before confirming.
 
 Usage:
   ${BIN_NAME} <command> [options]
@@ -74,6 +74,7 @@ Examples:
   ${BIN_NAME} members remove <member_id> --dry-run
   ${BIN_NAME} billing status · ${BIN_NAME} billing plans · ${BIN_NAME} billing link cancel_subscription
   ${BIN_NAME} promos create --code SUMMER10 --discount-type percentage --discount-percentage 10 --dry-run
+  ${BIN_NAME} campaigns draft "Concert at the arena on Friday"
   ${BIN_NAME} insights seo
   ${BIN_NAME} ideas list --sort top
   ${BIN_NAME} feedback list --scope following

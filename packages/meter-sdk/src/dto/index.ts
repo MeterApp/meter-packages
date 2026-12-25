@@ -120,6 +120,15 @@ import {
   serviceZoneListSchema,
   zoneFaresWriteSchema,
 } from "./pricing-management.ts";
+export * from "./marketing-campaigns.ts";
+import {
+  marketingCampaignDraftSchema,
+  marketingCampaignSchema,
+  marketingCampaignsSchema,
+  marketingCampaignWriteSchema,
+  readyMadeCampaignSchema,
+  readyMadeCampaignWriteSchema,
+} from "./marketing-campaigns.ts";
 export * from "./fleet-setup.ts";
 export * from "./fleet-members.ts";
 import {
@@ -345,6 +354,12 @@ export const DTO_SCHEMAS = {
   PromoCodeList: promoCodeListSchema,
   PromoCodeWrite: promoCodeWriteSchema,
   PromoCodeEmailWrite: promoCodeEmailWriteSchema,
+  MarketingCampaigns: marketingCampaignsSchema,
+  MarketingCampaign: marketingCampaignSchema,
+  MarketingCampaignDraft: marketingCampaignDraftSchema,
+  MarketingCampaignWrite: marketingCampaignWriteSchema,
+  ReadyMadeCampaign: readyMadeCampaignSchema,
+  ReadyMadeCampaignWrite: readyMadeCampaignWriteSchema,
   DynamicPricing: dynamicPricingSchema,
   DynamicPricingWrite: dynamicPricingWriteSchema,
   OfficialRateList: officialRateListSchema,

@@ -388,6 +388,21 @@ export const ALIASES: Record<string, AliasGroup> = {
     },
     defaultSubcommand: 'list'
   },
+  campaigns: {
+    summary:
+      'campaigns list · campaigns draft <description> · campaigns set <kind> --enabled [--promo-code-id] · campaigns schedule --subject --body --audience [--send-at] · campaigns cancel <campaign_id> (marketing emails to past riders; preview writes with --dry-run, confirm with --proposal-id)',
+    subcommands: {
+      list: { tool: 'get_marketing_campaigns' },
+      draft: { tool: 'draft_marketing_campaign', positional: 'description' },
+      set: { tool: 'set_ready_made_campaign', positional: 'kind' },
+      schedule: { tool: 'schedule_marketing_campaign' },
+      cancel: {
+        tool: 'cancel_marketing_campaign',
+        positional: 'campaign_id'
+      }
+    },
+    defaultSubcommand: 'list'
+  },
   pricing: {
     summary:
       "pricing dynamic · pricing set-dynamic --args '{\"policies\":[…]}' · pricing fees --allow-fleet-custom-fares · pricing finances [--default-driver-payout-fraction] [--tip-split-behavior] (preview writes with --dry-run, confirm with --proposal-id)",

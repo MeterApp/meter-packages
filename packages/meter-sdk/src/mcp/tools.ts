@@ -23,6 +23,10 @@ import {
   pricingManagementSchemas,
   pricingManagementTools,
 } from "./catalog/pricing-management.ts";
+import {
+  marketingCampaignSchemas,
+  marketingCampaignTools,
+} from "./catalog/marketing-campaigns.ts";
 import { feedbackSchemas, feedbackTools } from "./catalog/feedback.ts";
 import {
   websitePagesSchemas,
@@ -111,6 +115,7 @@ export const MCP_TOOL_SCHEMAS = {
   ...fleetPricingSchemas,
   ...serviceZoneSchemas,
   ...pricingManagementSchemas,
+  ...marketingCampaignSchemas,
   ...fleetSetupSchemas,
   ...fareReadSchemas,
   ...fareWriteSchemas,
@@ -198,6 +203,7 @@ export const MCP_TOOLS: { [N in McpToolName]: McpToolDefinition<N> } = {
   ...fleetPricingTools,
   ...serviceZoneTools,
   ...pricingManagementTools,
+  ...marketingCampaignTools,
   ...fleetSetupTools,
   ...fareReadTools,
   ...fareWriteTools,
