@@ -153,6 +153,10 @@ describe('MCP tool catalog', () => {
           "escalate": [],
           "risk": "sensitive",
         },
+        "cancel_marketing_campaign": {
+          "escalate": [],
+          "risk": "standard",
+        },
         "change_booking_pickup_time": {
           "escalate": [],
           "risk": "standard",
@@ -403,6 +407,10 @@ describe('MCP tool catalog', () => {
           "escalate": [],
           "risk": "standard",
         },
+        "schedule_marketing_campaign": {
+          "escalate": [],
+          "risk": "sensitive",
+        },
         "send_payment_reminder": {
           "escalate": [],
           "risk": "standard",
@@ -413,6 +421,12 @@ describe('MCP tool catalog', () => {
         },
         "set_member_online_state": {
           "escalate": [],
+          "risk": "standard",
+        },
+        "set_ready_made_campaign": {
+          "escalate": [
+            "email.*",
+          ],
           "risk": "standard",
         },
         "set_wallet_preferences": {
