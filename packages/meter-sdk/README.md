@@ -19,9 +19,10 @@ The tool catalog ships in the package. Save this as `tools.mjs` and run `node to
 ```js
 import { MCP_TOOLS } from "@meterapp/meter-sdk/mcp";
 
-console.log(`${MCP_TOOLS.length} tools`);
-for (const tool of MCP_TOOLS.slice(0, 5)) {
-  console.log(`${tool.name}: ${tool.description.split(". ")[0]}`);
+const tools = Object.entries(MCP_TOOLS);
+console.log(`${tools.length} tools`);
+for (const [name, tool] of tools.slice(0, 5)) {
+  console.log(`${name}: ${tool.description.split(". ")[0]}`);
 }
 ```
 
