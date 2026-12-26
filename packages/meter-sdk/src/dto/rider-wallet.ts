@@ -293,7 +293,11 @@ export const rideReferralTermsSchema = z
   .strictObject({
     discount_percentage: field(
       z.number().positive().max(100),
-      "Percent off each reward ride's fare.",
+      "Percent off each reward ride's fare; 100 when the reward is an amount.",
+    ),
+    amount_off_minor: field(
+      z.number().int().positive().nullable(),
+      "Amount off each reward ride, in minor units; null for a percentage.",
     ),
     max_discount_minor: minor("Most taken off one ride."),
     currency,
@@ -489,13 +493,29 @@ export const rideReferralSettingsSchema = z
   .strictObject({
     enabled: field(z.boolean(), "Whether riders earn referral rewards."),
     currency,
+    reward_type: field(
+      z.enum(["fixed", "percentage"]),
+      "fixed: reward_max_discount_minor off each reward ride. percentage: reward_discount_percentage off, up to that amount.",
+    ),
+    reward_driver_share_percentage: field(
+      z.number().min(0).max(100),
+      "Percent of each discount the ride's driver pays; the fleet pays the rest.",
+    ),
     reward_discount_percentage: field(
       z.number().positive().max(100),
-      "Percent off each reward ride.",
+      "Percent off each reward ride; 100 when fixed.",
     ),
-    reward_max_discount_minor: minor("Most taken off one reward ride."),
-    reward_rides: field(z.number().int().positive(), "Rides each reward covers."),
-    reward_expiry_days: field(z.number().int().positive(), "Days a reward lasts."),
+    reward_max_discount_minor: minor(
+      "The amount off one reward ride when fixed, else the most taken off.",
+    ),
+    reward_rides: field(
+      z.number().int().positive(),
+      "Rides each reward covers.",
+    ),
+    reward_expiry_days: field(
+      z.number().int().positive(),
+      "Days a reward lasts.",
+    ),
     yearly_reward_limit: field(
       z.number().int().positive(),
       "Most rewards one referrer earns in 365 days.",
