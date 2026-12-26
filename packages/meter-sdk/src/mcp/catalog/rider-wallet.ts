@@ -101,10 +101,24 @@ export const riderWalletSchemas = {
     fleet_id: fleetIdSchema,
     enabled: z.boolean().optional(),
     currency: currencyCode.optional().describe("Defaults to the fleet's."),
+    reward_type: z
+      .enum(["fixed", "percentage"])
+      .optional()
+      .describe("fixed: reward_max_discount_minor off each reward ride."),
+    reward_driver_share_percentage: z
+      .number()
+      .min(0)
+      .max(100)
+      .optional()
+      .describe(
+        "Percent of each discount the ride's driver pays; 0: the fleet pays.",
+      ),
     reward_discount_percentage: z.number().positive().max(100).optional(),
     reward_max_discount_minor: minorAmount
       .optional()
-      .describe("Most taken off one reward ride."),
+      .describe(
+        "Amount off one reward ride when fixed, else the most taken off.",
+      ),
     reward_rides: z.number().int().min(1).max(20).optional(),
     reward_expiry_days: z.number().int().min(1).max(365).optional(),
     yearly_reward_limit: z
@@ -274,7 +288,7 @@ export const riderWalletTools = {
     name: "get_ride_referral_settings",
     title: "Ride referral program",
     description:
-      "The fleet's rider referral program (on by default): on or off, the offer both sides get (percent off, cap per ride, rides, days it lasts) and the yearly limit per referrer. Owners/admins only.",
+      "The fleet's rider referral program (on by default): on or off, the offer both sides get (amount or percent off, rides, days it lasts), who pays for it and the yearly limit per referrer. Owners/admins only.",
     domain: "customers",
     kind: "read",
     risk: "none",
@@ -289,7 +303,7 @@ export const riderWalletTools = {
   save_ride_referral_settings: {
     name: "save_ride_referral_settings",
     title: "Change the ride referral program",
-    description: `Turn the fleet's rider referral program off (it is on by default) or back on, and set its reward: percent off, cap per ride, rides and days it lasts, and the yearly limit per referrer. New rewards use the new terms; given ones keep theirs. Owners/admins only. ${confirm}`,
+    description: `Turn the fleet's rider referral program off (it is on by default) or back on, and set its reward: amount or percent off, rides and days it lasts, how much of it the driver pays, and the yearly limit per referrer. New rewards use the new terms; given ones keep theirs. Owners/admins only. ${confirm}`,
     domain: "customers",
     kind: "write",
     risk: "standard",
@@ -302,6 +316,8 @@ export const riderWalletTools = {
       sensitive: [
         "enabled",
         "currency",
+        "reward_type",
+        "reward_driver_share_percentage",
         "reward_discount_percentage",
         "reward_max_discount_minor",
         "reward_rides",

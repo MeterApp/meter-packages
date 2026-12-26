@@ -389,6 +389,8 @@ describe('MCP tool catalog', () => {
           "escalate": [
             "enabled",
             "currency",
+            "reward_type",
+            "reward_driver_share_percentage",
             "reward_discount_percentage",
             "reward_max_discount_minor",
             "reward_rides",
