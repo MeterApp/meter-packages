@@ -259,7 +259,7 @@ export const DRIVER_POST_PICKUP_CANCELLATION_MODES = [
   'support_approval'
 ] as const;
 export const CANCELLATION_GRACE_PERIOD_SECONDS = [
-  0, 300, 600, 1800, 3600, 21600, 43200, 86400
+  0, 300, 600, 1800, 3600, 10800, 21600, 43200, 86400
 ] as const;
 export const NO_SHOW_GRACE_PERIOD_SECONDS = [
   0, 60, 180, 300, 600, 900
@@ -333,7 +333,7 @@ export const bookingSettingsSchema = z
     ),
     cancellation_grace_period_seconds: field(
       z.number().int(),
-      'How long after booking a rider may cancel for free.',
+      'How long before pickup free cancellation ends. 0 means no free window before pickup. The first 5 minutes after booking, and any time without an assigned driver, are always free.',
       { unit: 'seconds' }
     ),
     driver_cancellation_allowed_reasons: field(
