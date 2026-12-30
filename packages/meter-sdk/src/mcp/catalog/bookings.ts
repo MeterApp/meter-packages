@@ -198,7 +198,7 @@ export const bookingsSchemas = {
       .union(CANCELLATION_GRACE_PERIOD_SECONDS.map((value) => z.literal(value)))
       .optional()
       .describe(
-        "Free-cancellation window after booking: 0, 300, 600, 1800, 3600, 21600, 43200 or 86400 seconds.",
+        "How long before pickup free cancellation ends, in seconds. 86400 means riders cancel free until 24 hours before pickup, then the fee can apply. 0 means no free window: the fee can apply as soon as a driver is assigned. To let riders always cancel free, set the fee fraction and minimum to 0 instead. With any value above 0, riders also can't change the pickup time or address once free cancellation ends. Allowed: 0, 300, 600, 1800, 3600, 10800, 21600, 43200 or 86400.",
       ),
     driver_cancellation_allowed_reasons: z
       .array(z.enum(DRIVER_CANCELLATION_REASONS))

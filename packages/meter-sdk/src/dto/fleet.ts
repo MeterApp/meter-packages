@@ -145,7 +145,7 @@ export const fleetBookingSettingsSchema = z
     ),
     cancellation_grace_period_seconds: field(
       z.number().int(),
-      'Free-cancellation window after booking.',
+      'How long before pickup free cancellation ends. 0 means no free window, so the fee can apply as soon as a driver is assigned.',
       {
         unit: 'seconds'
       }

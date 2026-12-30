@@ -165,7 +165,7 @@ export const rideCancellationPolicySchema = z
   .strictObject({
     grace_period_seconds: field(
       z.number().int().nonnegative(),
-      "Free cancellation window after booking.",
+      "How long before pickup free cancellation ends. 0 means no free window.",
       { unit: "seconds" },
     ),
     fee_minor: field(

@@ -10,7 +10,10 @@ import {
   personalBookingSettingsSchema,
   personalBookingSettingsWriteSchema,
 } from "../../dto/personal-settings.ts";
-import { bookingHoursSchema } from "../../dto/settings.ts";
+import {
+  bookingHoursSchema,
+  CANCELLATION_GRACE_PERIOD_SECONDS,
+} from "../../dto/settings.ts";
 import {
   dryRunSchema,
   proposalIdSchema,
@@ -118,9 +121,9 @@ export const personalSettingsSchemas = {
         "Minimum hourly booking duration in minutes. Use a multiple of the slot size. Null clears it.",
       ),
     cancellation_grace_period_seconds: z
-      .literal([0, 300, 600, 1800, 3600, 21600, 43200, 86400])
+      .literal(CANCELLATION_GRACE_PERIOD_SECONDS)
       .optional()
-      .describe("Free cancellation window in seconds."),
+      .describe("How long before pickup free cancellation ends, in seconds. 86400 means riders cancel free until 24 hours before pickup, then the fee can apply. 0 means no free window: the fee can apply as soon as a driver is assigned. To let riders always cancel free, set the fee fraction and minimum to 0 instead."),
     cancellation_fee_fraction: z
       .number()
       .min(0)
