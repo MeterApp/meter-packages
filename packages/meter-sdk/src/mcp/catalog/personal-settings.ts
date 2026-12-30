@@ -123,7 +123,7 @@ export const personalSettingsSchemas = {
     cancellation_grace_period_seconds: z
       .literal(CANCELLATION_GRACE_PERIOD_SECONDS)
       .optional()
-      .describe("How long before pickup free cancellation ends, in seconds. 86400 means riders cancel free until 24 hours before pickup, then the fee can apply. 0 means no free window: the fee can apply as soon as a driver is assigned. To let riders always cancel free, set the fee fraction and minimum to 0 instead."),
+      .describe("How long before pickup free cancellation ends, in seconds. 86400 means riders cancel free until 24 hours before pickup, then the fee can apply. 0 means no free window before pickup. Riders can always cancel free within 5 minutes of booking and while no driver is assigned; after that the fee can apply. To let riders always cancel free, set the fee fraction and minimum to 0 instead."),
     cancellation_fee_fraction: z
       .number()
       .min(0)
